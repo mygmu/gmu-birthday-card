@@ -1,1 +1,19 @@
+# GMU Birthday Card Letter (GitHub Pages)
 
+Static site: the card letter page plus the logos and the email banner. No server is needed.
+
+## Contents
+- `index.html`: the animated card letter. The employee's name arrives in the link (`?n=Dr.%20Sara%20Ahmed`) and is shown as plain text.
+- `config.js`: wording of the letter and signature. Edit and commit to change it.
+- `assets/gmu-logo.png`, `assets/thumbay-logo.png`, `assets/birthday-banner.gif`: used by the page and downloaded by the Google Sheet script for the email.
+
+## Publish
+1. Create a repository (for example `gmu-birthday-card`) and upload all files.
+2. Settings > Pages > Build from branch `main`, folder `/ (root)`.
+3. Paste the resulting address into the Sheet's `Settings` sheet, row **Card Page URL**.
+
+## Preview
+`https://<your-pages-address>/?n=Dr.%20Sara%20Ahmed`
+
+## Replace a logo or the banner
+Upload a new file with the same name into `assets/`. Keep logos as transparent PNG about 110 px high and the banner under 800 KB.
