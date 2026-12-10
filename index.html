@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<style>@font-face{font-family:"Sacramento";src:url("assets/Sacramento-Regular.ttf") format("truetype");font-display:swap;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Happy Birthday – Gulf Medical University</title>
 <style>
   :root {
-    --plum:#12355B; --magenta:#1F6FD1; --coral:#FF5A5F; --sun:#F2B632; --cream:#F0F7FD; --ink:#1F2D3D; --mute:#51627A;
+    --plum:#3E4E7A; --magenta:#3E4E7A; --coral:#FF5A5F; --sun:#D4B96A; --cream:#FCFDFD; --ink:#2F3A57; --mute:#56648A;
     --ease-out: cubic-bezier(.16,1,.3,1);
   }
   * { box-sizing:border-box; }
@@ -16,14 +17,14 @@
     font-family: Arial, Helvetica, sans-serif; color:var(--ink); min-height:100vh; min-height:100dvh;
     display:flex; align-items:center; justify-content:center; padding:28px 14px; overflow-x:hidden;
     background:
-      radial-gradient(900px 520px at 15% 0%, rgba(255,255,255,.75), transparent 60%),
-      radial-gradient(800px 500px at 100% 100%, rgba(242,182,50,.35), transparent 60%),
-      linear-gradient(160deg, #EEF6FF 0%, #D6E7FF 48%, #C3DBFB 100%);
+      radial-gradient(900px 520px at 15% 0%, rgba(255,255,255,.0), transparent 60%),
+      radial-gradient(800px 500px at 100% 100%, rgba(212,185,106,.30), transparent 60%),
+      linear-gradient(160deg, #F4F7FC 0%, #E6EEF8 48%, #D3E1F3 100%);
   }
   #fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; }
   .card {
     position:relative; z-index:3; width:100%; max-width:640px; background:#fff; border-radius:22px; overflow:hidden;
-    box-shadow: 0 2px 4px rgba(74,25,66,.06), 0 24px 70px rgba(18,53,91,.28);
+    box-shadow: 0 2px 4px rgba(74,25,66,.06), 0 24px 70px rgba(62,78,122,.20);
     animation: rise .9s var(--ease-out) both;
   }
   @keyframes rise { from { transform:translateY(28px) scale(.97); opacity:0; } to { transform:none; opacity:1; } }
@@ -34,14 +35,17 @@
   .logos img { height:54px; width:auto; display:block; }
   .wordmark { font-family: Georgia, serif; font-weight:bold; font-size:16px; color:var(--plum); }
 
-  .hero { text-align:center; padding:34px 22px 30px; color:#fff; position:relative; overflow:hidden;
-          background: linear-gradient(135deg, #12355B 0%, #1F6FD1 100%); }
+  .hero { text-align:center; padding:34px 22px 30px; color:#3E4E7A; position:relative; overflow:hidden;
+          background: radial-gradient(60% 70% at 28% 55%, #DCEBF8 0%, rgba(220,235,248,0) 70%), radial-gradient(55% 60% at 78% 70%, #E4F0FA 0%, rgba(228,240,250,0) 70%), #fff; }
   .hero::before { content:''; position:absolute; inset:-40% -10% auto -10%; height:90%;
-          background: radial-gradient(closest-side, rgba(255,255,255,.35), transparent); transform:translateY(-10%); pointer-events:none; }
+          background: radial-gradient(closest-side, rgba(255,255,255,.0), transparent); transform:translateY(-10%); pointer-events:none; }
   .cake { font-size:64px; line-height:1.1; display:inline-block; transform-origin:50% 90%; animation: bob 3s ease-in-out 1.2s infinite; }
   @keyframes bob { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-7px) rotate(3deg); } }
-  .kicker { font-family: Georgia, serif; letter-spacing:7px; text-transform:uppercase; font-size:14px; margin-top:8px; font-weight:bold; }
-  .name { font-family: Georgia, serif; font-size:clamp(32px, 8vw, 48px); font-weight:bold; margin-top:8px; line-height:1.15; text-shadow:0 2px 14px rgba(74,25,66,.25); }
+  .kicker { font-family:'Sacramento','Brush Script MT',cursive; font-size:clamp(54px,13vw,84px); line-height:1; margin-top:6px; font-weight:normal; color:#3E4E7A; letter-spacing:0; text-transform:none; }
+  .fl { position:absolute; width:46%; max-width:290px; pointer-events:none; z-index:0; }
+  .fl-tr { top:-6px; right:-6px; } .fl-bl { bottom:-6px; left:-6px; transform:rotate(180deg); }
+  .hero > *:not(.fl) { position:relative; z-index:1; }
+  .name { font-family: Georgia, serif; font-size:clamp(32px, 8vw, 48px); font-weight:bold; margin-top:8px; line-height:1.15; filter:drop-shadow(0 2px 6px rgba(62,78,122,.18)); background:linear-gradient(180deg,#4A5C8C 0%,#3E4E7A 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#3E4E7A; }
 
   .body { padding:32px 38px 6px; }
   .body h3 { font-family: Georgia, serif; font-size:20px; color:var(--plum); margin:0 0 16px; font-weight:normal; }
@@ -52,11 +56,11 @@
   .sign .l2 { color:var(--mute); font-size:13px; margin-top:2px; }
   .actions { text-align:center; padding:0 20px 30px; }
   button { cursor:pointer; border:0; background:var(--sun); color:var(--plum); font-weight:bold; font-size:15px; min-height:46px;
-           padding:12px 30px; border-radius:30px; box-shadow:0 8px 18px rgba(242,182,50,.5); transition: transform .18s var(--ease-out), box-shadow .18s; touch-action:manipulation; }
-  button:hover { transform:translateY(-2px); box-shadow:0 12px 22px rgba(242,182,50,.55); }
+           padding:12px 30px; border-radius:30px; box-shadow:0 8px 18px rgba(212,185,106,.4); transition: transform .18s var(--ease-out), box-shadow .18s; touch-action:manipulation; }
+  button:hover { transform:translateY(-2px); box-shadow:0 12px 22px rgba(212,185,106,.4); }
   button:active { transform:scale(.97); }
   button:focus-visible { outline:3px solid var(--plum); outline-offset:3px; }
-  .foot { background:#F0F7FD; border-top:1px solid #D6E3F3; text-align:center; font-size:11px; color:#6B7C93; padding:14px 18px; }
+  .foot { background:#FCFDFD; border-top:1px solid #DDE6F2; text-align:center; font-size:11px; color:#6B7A96; padding:14px 18px; }
   .invalid { padding:48px 30px; text-align:center; }
   .invalid h2 { font-family: Georgia, serif; color:var(--plum); }
   @media (prefers-reduced-motion: reduce) {
@@ -74,6 +78,8 @@
   </div>
 
   <div class="hero">
+    <img class="fl fl-tr" src="assets/floral-corner.png" alt="">
+    <img class="fl fl-bl" src="assets/floral-corner.png" alt="">
     <div class="reveal" style="--i:0"><span class="cake">🎂</span></div>
     <div class="kicker reveal" style="--i:1" id="kicker">Happy Birthday</div>
     <div class="name reveal" style="--i:2" id="name"></div>
@@ -140,7 +146,7 @@
   function resize() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   addEventListener('resize', resize); resize();
 
-  var PAL = ['#1F6FD1', '#1F6FD1', '#2F8CF0', '#F2B632', '#F2B632', '#D0242F', '#7CC4FF', '#12355B'];
+  var PAL = ['#3E4E7A', '#3E4E7A', '#8EA4C8', '#BCD0EA', '#D4B96A', '#D4B96A', '#E8AAB6', '#7A92C0'];
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[(Math.random() * a.length) | 0]; }
   function shade(hex, f) {
