@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Happy Birthday – Gulf Medical University</title>
+<style>
+  :root {
+    --plum:#4A1942; --magenta:#D6336C; --coral:#FF5A5F; --sun:#FFB400; --cream:#FFE3CC; --ink:#3F2E3E; --mute:#7a6676;
+    --ease-out: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; min-height:100%; }
+  body {
+    font-family: Arial, Helvetica, sans-serif; color:var(--ink); min-height:100vh; min-height:100dvh;
+    display:flex; align-items:center; justify-content:center; padding:28px 14px; overflow-x:hidden;
+    background:
+      radial-gradient(900px 520px at 15% 0%, rgba(255,255,255,.75), transparent 60%),
+      radial-gradient(800px 500px at 100% 100%, rgba(255,214,102,.55), transparent 60%),
+      linear-gradient(160deg, #FFE9B8 0%, #FFC9B0 48%, #FF9EB5 100%);
+  }
+  #fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:6; }
+  .card {
+    position:relative; z-index:3; width:100%; max-width:640px; background:#fff; border-radius:22px; overflow:hidden;
+    box-shadow: 0 2px 4px rgba(74,25,66,.06), 0 24px 70px rgba(176,56,92,.28);
+    animation: rise .9s var(--ease-out) both;
+  }
+  @keyframes rise { from { transform:translateY(28px) scale(.97); opacity:0; } to { transform:none; opacity:1; } }
+  .reveal { opacity:0; transform:translateY(18px); animation: rise2 .8s var(--ease-out) forwards; animation-delay: calc(.35s + var(--i,0) * 70ms); }
+  @keyframes rise2 { to { opacity:1; transform:none; } }
+
+  .logos { display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom:4px solid var(--sun); min-height:88px; background:#fff; }
+  .logos img { height:54px; width:auto; display:block; }
+  .wordmark { font-family: Georgia, serif; font-weight:bold; font-size:16px; color:var(--plum); }
+
+  .hero { text-align:center; padding:34px 22px 30px; color:#fff; position:relative; overflow:hidden;
+          background: linear-gradient(135deg, #C2255C 0%, #E8590C 100%); }
+  .hero::before { content:''; position:absolute; inset:-40% -10% auto -10%; height:90%;
+          background: radial-gradient(closest-side, rgba(255,255,255,.35), transparent); transform:translateY(-10%); pointer-events:none; }
+  .cake { font-size:64px; line-height:1.1; display:inline-block; transform-origin:50% 90%; animation: bob 3s ease-in-out 1.2s infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-7px) rotate(3deg); } }
+  .kicker { font-family: Georgia, serif; letter-spacing:7px; text-transform:uppercase; font-size:14px; margin-top:8px; font-weight:bold; }
+  .name { font-family: Georgia, serif; font-size:clamp(32px, 8vw, 48px); font-weight:bold; margin-top:8px; line-height:1.15; text-shadow:0 2px 14px rgba(74,25,66,.25); }
+
+  .body { padding:32px 38px 6px; }
+  .body h3 { font-family: Georgia, serif; font-size:20px; color:var(--plum); margin:0 0 16px; font-weight:normal; }
+  .body p { font-size:16px; line-height:1.8; margin:0 0 16px; }
+  .sign { padding:0 38px 26px; }
+  .sign .l0 { font-size:15px; }
+  .sign .l1 { font-family: Georgia, serif; font-weight:bold; color:var(--plum); font-size:17px; margin:2px 0 0; }
+  .sign .l2 { color:var(--mute); font-size:13px; margin-top:2px; }
+  .actions { text-align:center; padding:0 20px 30px; }
+  button { cursor:pointer; border:0; background:var(--sun); color:var(--plum); font-weight:bold; font-size:15px; min-height:46px;
+           padding:12px 30px; border-radius:30px; box-shadow:0 8px 18px rgba(255,180,0,.45); transition: transform .18s var(--ease-out), box-shadow .18s; touch-action:manipulation; }
+  button:hover { transform:translateY(-2px); box-shadow:0 12px 22px rgba(255,180,0,.5); }
+  button:active { transform:scale(.97); }
+  button:focus-visible { outline:3px solid var(--plum); outline-offset:3px; }
+  .foot { background:#FFF8F0; border-top:1px solid #F3E3D3; text-align:center; font-size:11px; color:#9a8594; padding:14px 18px; }
+  .invalid { padding:48px 30px; text-align:center; }
+  .invalid h2 { font-family: Georgia, serif; color:var(--plum); }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .reveal { animation:none; opacity:1; transform:none; } .cake { animation:none; }
+  }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div class="card">
+  <div class="logos">
+    <img id="logoGmu" src="assets/gmu-logo.png" alt="Gulf Medical University" data-fallback="Gulf Medical University">
+    <img id="logoThumbay" src="assets/thumbay-logo.png" alt="Thumbay" data-fallback="Thumbay">
+  </div>
+
+  <div class="hero">
+    <div class="reveal" style="--i:0"><span class="cake">🎂</span></div>
+    <div class="kicker reveal" style="--i:1" id="kicker">Happy Birthday</div>
+    <div class="name reveal" style="--i:2" id="name"></div>
+  </div>
+  <div class="body">
+    <h3 class="reveal" style="--i:3" id="dear"></h3>
+    <div id="paras"></div>
+  </div>
+  <div class="sign reveal" id="sign">
+    <div class="l0" id="closing"></div>
+    <div class="l1" id="sig1"></div>
+    <div class="l2" id="sig2"></div>
+  </div>
+  <div class="actions reveal" id="actions"><button id="again" type="button">🎉 Celebrate again</button></div>
+  <div class="foot" id="foot"></div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var C = window.CARD_CONFIG || {};
+  var params = new URLSearchParams(location.search);
+  var full = (params.get('n') || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+
+  function firstName(f) {
+    var parts = f.split(' '), hon = /^(dr|prof|professor|mr|mrs|ms|miss|eng|engr|sheikh|sh|mohd)\.?$/i;
+    var rest = parts.filter(function (p, i) { return !(i < 2 && hon.test(p) && parts.length > 1); });
+    return rest[0] || parts[0] || '';
+  }
+  function fill(t) { return String(t || '').replace(/\{\{\s*FirstName\s*\}\}/gi, firstName(full)).replace(/\{\{\s*FullName\s*\}\}/gi, full); }
+  function $(id) { return document.getElementById(id); }
+
+  // Everything is written with textContent, so a name in the link can never inject markup.
+  $('name').textContent = full ? firstName(full) : (C.genericName || 'Dear Colleague');
+  $('dear').textContent = full ? 'Dear ' + full + ',' : 'Dear Colleague,';
+  var paras = $('paras');
+  (C.paragraphs || []).forEach(function (p, i) {
+    var el = document.createElement('p'); el.className = 'reveal'; el.style.setProperty('--i', 4 + i); el.textContent = fill(p); paras.appendChild(el);
+  });
+  var n = (C.paragraphs || []).length;
+  $('sign').style.setProperty('--i', 5 + n); $('actions').style.setProperty('--i', 6 + n);
+  $('closing').textContent = C.closing || 'With warm regards,';
+  $('sig1').textContent = C.signature1 || ''; $('sig2').textContent = C.signature2 || '';
+  $('foot').textContent = C.footer || '';
+  document.title = full ? 'Happy Birthday, ' + firstName(full) + ' – Gulf Medical University' : document.title;
+
+  // Logo fallback: show the name as text if an image file is missing
+  ['logoGmu', 'logoThumbay'].forEach(function (id) {
+    var img = $(id);
+    function swap() {
+      if (!img.parentNode) return;
+      var s = document.createElement('span'); s.className = 'wordmark'; s.textContent = img.getAttribute('data-fallback'); img.replaceWith(s);
+    }
+    img.addEventListener('error', swap);
+    if (img.complete && img.naturalWidth === 0) swap();      // already failed before this script ran
+  });
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('fx'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function resize() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  addEventListener('resize', resize); resize();
+
+  var PAL = ['#FF5A5F', '#FFC233', '#E83E8C', '#FF8A3D', '#2ED3A1', '#A06CD5', '#FFB400'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+  function shade(hex, f) {
+    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return 'rgb(' + Math.min(255, r * f | 0) + ',' + Math.min(255, g * f | 0) + ',' + Math.min(255, b * f | 0) + ')';
+  }
+
+  // ---------- physics: v' = -k v + g  (air drag + gravity), integrated per frame ----------
+  var items = [], balloons = [], flashes = [], running = false, last = 0, rainUntil = 0, rainAcc = 0;
+  var SC = function () { return Math.max(H, W * .55); };           // speed scale
+
+  function confetti(x, y, ang, spd) {
+    items.push({ t: 'c', x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, k: rnd(1.9, 2.9), g: rnd(80, 130),
+      col: pick(PAL), w: rnd(6, 11), h: rnd(4, 7), rot: rnd(0, 6.3), vr: rnd(-6, 6), fl: rnd(4, 9), fp: rnd(0, 6.3),
+      sway: rnd(8, 22), age: 0, round: Math.random() < .17 });
+  }
+  function streamer(x, y, ang, spd) {
+    var n = 16;
+    items.push({ t: 's', x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, k: rnd(1.5, 2.1), g: rnd(70, 100),
+      col: pick(PAL), hist: [], n: n, fr: rnd(9, 13), ph: rnd(0, 6.3), amp: rnd(5, 9), wd: rnd(3, 4.2), age: 0 });
+  }
+  function spark(x, y, ang, spd) {
+    items.push({ t: 'p', x: x, y: y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, k: 3, g: 60, r: rnd(1.3, 2.6), life: rnd(.6, 1.2), tw: rnd(10, 18), age: 0 });
+  }
+
+  function popper(side) {
+    var x = side === 0 ? -4 : W + 4, y = H + 4, s = SC();
+    for (var i = 0; i < 80; i++) {
+      var a = rnd(38, 84) * Math.PI / 180, ang = side === 0 ? -a : -Math.PI + a;
+      confetti(x, y, ang, rnd(.38, .95) * s * 1.05);
+    }
+    for (var j = 0; j < 6; j++) {
+      var b = rnd(50, 80) * Math.PI / 180;
+      streamer(x, y, side === 0 ? -b : -Math.PI + b, rnd(.55, .9) * s * 1.05);
+    }
+    for (var m = 0; m < 28; m++) {
+      var c = rnd(30, 88) * Math.PI / 180;
+      spark(x, y, side === 0 ? -c : -Math.PI + c, rnd(.3, .9) * s);
+    }
+    flashes.push({ x: x, y: y, age: 0 });
+  }
+  function cannon() {
+    var x = W / 2, y = H + 4, s = SC();
+    for (var i = 0; i < 70; i++) confetti(x, y, -Math.PI / 2 + rnd(-.55, .55), rnd(.45, 1.0) * s * 1.05);
+    for (var j = 0; j < 5; j++) streamer(x, y, -Math.PI / 2 + rnd(-.4, .4), rnd(.6, .95) * s * 1.05);
+  }
+
+  // ---------- balloons (drawn on canvas: glossy, rising with sway, string follows with lag) ----------
+  function addBalloon(delay, x, size, col) {
+    balloons.push({ x0: x, size: size, col: col, delay: delay, age: -delay, rise: rnd(60, 95) * (0.7 + size / 60), ph: rnd(0, 6.3), sw: rnd(10, 22) });
+  }
+  function releaseBalloons() {
+    balloons.length = 0;
+    var n = Math.max(6, Math.min(10, Math.round(W / 130)));
+    for (var i = 0; i < n; i++) {
+      var depth = rnd(.7, 1.15);
+      addBalloon(1 + i * .32 + rnd(0, .25), (i + .5) / n * W + rnd(-30, 30), 38 * depth, PAL[i % PAL.length]);
+    }
+  }
+  function drawBalloon(b) {
+    if (b.age < 0) return;
+    var s = b.size, rx = s * .8, ry = s;
+    var y = H + ry * 1.8 + 40 - b.rise * b.age * (1 + Math.min(b.age, 3) * .12);
+    var x = b.x0 + Math.sin(b.age * .9 + b.ph) * b.sw;
+    if (y < -ry * 4) { b.done = true; return; }
+    var lean = Math.cos(b.age * .9 + b.ph) * .12;
+    // string (lags behind the body)
+    ctx.save(); ctx.strokeStyle = 'rgba(120,95,110,.75)'; ctx.lineWidth = 1.2; ctx.beginPath();
+    var bx = x, by = y + ry + 4;
+    ctx.moveTo(bx, by);
+    ctx.bezierCurveTo(bx - lean * 120 - 10, by + s * .9, bx + lean * 160 + 8, by + s * 1.7, bx - lean * 60, by + s * 2.6);
+    ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(lean);
+    var g = ctx.createRadialGradient(-rx * .38, -ry * .42, rx * .08, 0, 0, ry * 1.12);
+    g.addColorStop(0, shade(b.col, 1.55)); g.addColorStop(.35, b.col); g.addColorStop(1, shade(b.col, .62));
+    ctx.fillStyle = g; ctx.beginPath();
+    ctx.moveTo(0, ry);                                    // teardrop: round top, slight point at the knot
+    ctx.bezierCurveTo(rx * .55, ry * .78, rx * 1.05, ry * .25, rx, -ry * .25);
+    ctx.bezierCurveTo(rx * .92, -ry * .95, -rx * .92, -ry * .95, -rx, -ry * .25);
+    ctx.bezierCurveTo(-rx * 1.05, ry * .25, -rx * .55, ry * .78, 0, ry);
+    ctx.fill();
+    ctx.fillStyle = shade(b.col, .6); ctx.beginPath(); ctx.moveTo(0, ry - 1); ctx.lineTo(-s * .13, ry + s * .17); ctx.lineTo(s * .13, ry + s * .17); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.beginPath(); ctx.ellipse(-rx * .42, -ry * .5, rx * .17, ry * .27, -.5, 0, 6.3); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(-rx * .55, -ry * .08, rx * .05, ry * .1, -.4, 0, 6.3); ctx.fill();
+    ctx.restore();
+  }
+
+  // ---------- update + draw ----------
+  function step(it, dt) {
+    var f = Math.exp(-it.k * dt);
+    it.vx *= f; it.vy = it.vy * f + it.g * dt; it.x += it.vx * dt; it.y += it.vy * dt; it.age += dt;
+  }
+  function drawConfetti(c) {
+    var th = c.fl * c.age * 1.3 + c.fp, sc = Math.cos(th), e = 1 - Math.exp(-c.age * 2);
+    var x = c.x + Math.sin(c.fl * c.age + c.fp) * c.sway * e;
+    ctx.save(); ctx.translate(x, c.y); ctx.rotate(c.rot + c.vr * c.age);
+    ctx.fillStyle = sc >= 0 ? c.col : shade(c.col, .74);
+    var hh = c.h * Math.max(.12, Math.abs(sc));
+    if (c.round) { ctx.beginPath(); ctx.ellipse(0, 0, c.w * .38, Math.max(.8, c.w * .38 * Math.abs(sc)), 0, 0, 6.3); ctx.fill(); }
+    else ctx.fillRect(-c.w / 2, -hh / 2, c.w, hh);
+    ctx.restore();
+  }
+  function drawStreamer(s) {
+    s.hist.unshift({ x: s.x, y: s.y, a: s.age }); if (s.hist.length > s.n * 2) s.hist.pop();
+    var h = s.hist, pts = [];
+    for (var i = 0; i < Math.min(s.n, h.length); i++) {
+      var p = h[Math.min(h.length - 1, i * 1)], off = s.amp * Math.sin(s.fr * p.a + s.ph) * Math.min(1, p.a * 3);
+      pts.push({ x: p.x + off, y: p.y + off * .4, a: p.a });
+    }
+    ctx.lineCap = 'round';
+    for (var j = 0; j < pts.length - 1; j++) {
+      var tw = Math.cos(s.fr * pts[j].a * .9 + s.ph);
+      ctx.strokeStyle = tw >= 0 ? s.col : shade(s.col, .75); ctx.lineWidth = Math.max(1.4, s.wd * (.45 + .55 * Math.abs(tw)));
+      ctx.beginPath(); ctx.moveTo(pts[j].x, pts[j].y); ctx.lineTo(pts[j + 1].x, pts[j + 1].y); ctx.stroke();
+    }
+  }
+  function drawSpark(p) {
+    var k = 1 - p.age / p.life; if (k <= 0) return;
+    var f = k * (.6 + .4 * Math.sin(p.tw * p.age)), r = p.r * (.6 + f);
+    ctx.fillStyle = 'rgba(255,' + (190 + 50 * f | 0) + ',' + (70 + 120 * f | 0) + ',' + Math.min(1, f + .2) + ')';
+    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.3); ctx.fill();
+  }
+
+  function frame(ts) {
+    var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
+    ctx.clearRect(0, 0, W, H);
+    // gentle ambient confetti rain after the burst
+    if (ts < rainUntil) {
+      rainAcc += dt * 26;
+      while (rainAcc >= 1) { rainAcc--; confetti(rnd(0, W), -10, Math.PI / 2 + rnd(-.3, .3), rnd(20, 120)); var c = items[items.length - 1]; c.k = 1.2; c.g = rnd(60, 95); }
+    }
+    for (var i = balloons.length - 1; i >= 0; i--) { var b = balloons[i]; b.age += dt; drawBalloon(b); if (b.done) balloons.splice(i, 1); }
+    for (var j = items.length - 1; j >= 0; j--) {
+      var it = items[j]; step(it, dt);
+      if (it.y > H + 40 || it.x < -80 || it.x > W + 80 || (it.t === 'p' && it.age > it.life)) { items.splice(j, 1); continue; }
+      if (it.t === 'c') drawConfetti(it); else if (it.t === 's') drawStreamer(it); else drawSpark(it);
+    }
+    for (var m = flashes.length - 1; m >= 0; m--) {
+      var fl = flashes[m]; fl.age += dt; var a = 1 - fl.age / .35; if (a <= 0) { flashes.splice(m, 1); continue; }
+      var rg = ctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 140 * (1 + fl.age * 2));
+      rg.addColorStop(0, 'rgba(255,240,190,' + (.85 * a) + ')'); rg.addColorStop(1, 'rgba(255,240,190,0)');
+      ctx.fillStyle = rg; ctx.fillRect(fl.x - 260, fl.y - 260, 520, 520);
+    }
+    if (items.length || balloons.length || flashes.length || ts < rainUntil) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+
+  function celebrate() {
+    if (reduce) return;
+    var now = performance.now();
+    items.length = 0; flashes.length = 0;
+    popper(0); popper(1);
+    setTimeout(function () { cannon(); start(); }, 520);
+    setTimeout(function () { popper(0); popper(1); start(); }, 1700);
+    rainUntil = now + 4200;
+    releaseBalloons();
+    start();
+  }
+
+  var btn = document.getElementById('again');
+  if (btn) btn.addEventListener('click', celebrate);
+  addEventListener('load', function () { setTimeout(celebrate, 450); });
+})();
+</script>
+</body>
+</html>
