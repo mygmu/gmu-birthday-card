@@ -23,3 +23,6 @@ Upload a new file with the same name into `assets/`. Keep logos as transparent P
 
 ## Birthday music
 The card page plays a soft music-box "Happy Birthday" tune (generated in the browser, no audio file needed). Phones only allow sound after a tap, so it starts on the first touch, and a "Play music" button (bottom-right) toggles it.
+
+## Card background
+The card page shows a faint grey GMU building watermark behind the message. For the GitHub site, upload `assets/gmu-building-watermark.png`. (The Apps Script card has it embedded.)
