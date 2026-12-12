@@ -368,45 +368,31 @@
 <script>
 (function(){
   var btn=document.getElementById('musicBtn'),txt=document.getElementById('musicTxt');
-  var AC=window.AudioContext||window.webkitAudioContext; if(!AC){btn.style.display='none';return;}
-  var ctx=null,master=null,playing=false,timer=null,userOff=false;
-  // Happy Birthday (traditional, public domain) as [midi, beats]
-  var M=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
-         [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2]];
-  var BEAT=.5, HARM={72:[64,67],71:[62,67],69:[65,72],74:[67,71],76:[67,72],79:[67,71],77:[69,72]};
-  function f(m){return 440*Math.pow(2,(m-69)/12);}
-  function tone(m,t,d,v){ // music-box style: sine + soft overtones, fast attack, exponential decay
-    [[1,1],[2,.35],[3,.12]].forEach(function(p){
-      var o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=f(m)*p[0];
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v*p[1],t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.5,d*1.6));
-      o.connect(g); g.connect(master); o.start(t); o.stop(t+Math.max(.6,d*1.7)+.05);
-    });
+  var SRC='assets/birthday-music.mp3';
+  var a=new Audio(SRC); a.loop=true; a.preload='auto'; a.volume=.8; a.setAttribute('playsinline','');
+  var wantOn=true, userOff=false;
+  function audible(){return !a.paused && !a.muted;}
+  function ui(){var on=audible();btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');txt.textContent=on?'Music on':'Play music';btn.setAttribute('aria-label',on?'Pause birthday music':'Play birthday music');}
+  function play(){var p=a.play();if(p&&p.then)p.then(ui,function(){ui();});ui();}
+  // 1) try normal autoplay; 2) if blocked, start muted (always allowed) and unmute on the first tap
+  a.muted=false;
+  var p=a.play();
+  if(p&&p.catch){p.then(ui).catch(function(){a.muted=true;var q=a.play();if(q&&q.catch)q.catch(function(){});ui();});}
+  function unlock(){
+    if(userOff)return;
+    a.muted=false; if(a.paused)play(); else ui();
+    ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,unlock,true);});
   }
-  function playOnce(){
-    var t=ctx.currentTime+.08,beat=0;
-    M.forEach(function(n,i){
-      var at=t+beat*BEAT,d=n[1]*BEAT; tone(n[0],at,d,.22);
-      if(n[1]>=1&&HARM[n[0]]){HARM[n[0]].forEach(function(h){tone(h-12,at,d,.07);});}
-      beat+=n[1];
-    });
-    return beat*BEAT+1.6; // seconds until the loop may restart
-  }
-  function loop(){ if(!playing)return; var len=playOnce(); timer=setTimeout(loop,len*1000); }
-  function ui(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing?'true':'false');txt.textContent=playing?'Music on':'Play music';btn.setAttribute('aria-label',playing?'Pause birthday music':'Play birthday music');}
-  function start(){
-    if(playing)return;
-    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination);}
-    var go=function(){ if(playing||ctx.state!=='running'){return;} playing=true;ui();loop(); };
-    if(ctx.state==='running')go(); else ctx.resume().then(go,function(){});
-  }
-  function stop(){playing=false;clearTimeout(timer);if(master){master.gain.cancelScheduledValues(0);}if(ctx&&ctx.state==='running'){ctx.suspend();}ui();}
-  btn.addEventListener('click',function(e){e.stopPropagation();if(playing){userOff=true;stop();}else{userOff=false;if(ctx&&ctx.state==='suspended'){ctx.resume().then(function(){playing=true;ui();loop();});}else start();}});
-  // Browsers only allow sound after a tap, so start on the first touch/click/key anywhere on the card.
-  function first(){ if(!userOff&&!playing)start(); ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,first,true);}); }
-  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,first,true);});
-  try{start();}catch(e){}  // works where autoplay is allowed
-  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing){stop();}});
+  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,unlock,true);});
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(audible()){userOff=true;a.pause();ui();}else{userOff=false;a.muted=false;play();}
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden){a.pause();ui();}else if(!userOff&&!a.muted){play();}});
+  a.addEventListener('error',function(){btn.style.display='none';});
+  ui();
 })();
 </script>
+
 </body>
 </html>
