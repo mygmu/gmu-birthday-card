@@ -373,7 +373,7 @@
   document.body.style.overflow='hidden'; try{b.focus({preventScroll:true});}catch(e){}
   b.addEventListener('click',function(){
     g.classList.add('out'); document.body.style.overflow='';
-    var ag=document.getElementById('again'); if(ag)ag.click();   // fire the ribbon blast now that the card is on screen
+    if(window.gmuStartMusic)window.gmuStartMusic(); var ag=document.getElementById('again'); if(ag)ag.click();   // fire the ribbon blast now that the card is on screen
     setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g);},600);
   });
 })();
@@ -392,27 +392,15 @@
 <script>
 (function(){
   var btn=document.getElementById('musicBtn'),txt=document.getElementById('musicTxt');
-  var SRC='assets/birthday-music.mp3';
-  var a=new Audio(SRC); a.loop=true; a.preload='auto'; a.volume=.8; a.setAttribute('playsinline','');
-  var wantOn=true, userOff=false;
-  function audible(){return !a.paused && !a.muted;}
+  var a=new Audio('assets/birthday-music.mp3'); a.loop=true; a.preload='auto'; a.volume=.8; a.setAttribute('playsinline','');
+  var userOff=false;
+  function audible(){return !a.paused;}
   function ui(){var on=audible();btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on?'true':'false');txt.textContent=on?'Music on':'Play music';btn.setAttribute('aria-label',on?'Pause birthday music':'Play birthday music');}
-  function play(){var p=a.play();if(p&&p.then)p.then(ui,function(){ui();});ui();}
-  // 1) try normal autoplay; 2) if blocked, start muted (always allowed) and unmute on the first tap
-  a.muted=false;
-  var p=a.play();
-  if(p&&p.catch){p.then(ui).catch(function(){a.muted=true;var q=a.play();if(q&&q.catch)q.catch(function(){});ui();});}
-  function unlock(){
-    if(userOff)return;
-    a.muted=false; if(a.paused)play(); else ui();
-    ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,unlock,true);});
-  }
-  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,unlock,true);});
-  btn.addEventListener('click',function(e){
-    e.stopPropagation();
-    if(audible()){userOff=true;a.pause();ui();}else{userOff=false;a.muted=false;play();}
-  });
-  document.addEventListener('visibilitychange',function(){if(document.hidden){a.pause();ui();}else if(!userOff&&!a.muted){play();}});
+  function resume(){var p=a.play();if(p&&p.then)p.then(ui,ui);ui();}
+  // Music begins only when the card is opened, and always from the start.
+  window.gmuStartMusic=function(){userOff=false;try{a.currentTime=0;}catch(e){}resume();};
+  btn.addEventListener('click',function(e){e.stopPropagation();if(audible()){userOff=true;a.pause();ui();}else{userOff=false;resume();}});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){a.pause();ui();}else if(!userOff){resume();}});
   a.addEventListener('error',function(){btn.style.display='none';});
   ui();
 })();
