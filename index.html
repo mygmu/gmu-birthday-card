@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<style>@font-face{font-family:"Sacramento";src:url("assets/Sacramento-Regular.ttf") format("truetype");font-display:swap;}</style>
+<style>@font-face{font-family:"Sacramento";src:url("assets/Sacramento-Regular.ttf") format("truetype");font-display:swap;}@font-face{font-family:"Poppins";font-weight:900;src:url("assets/Poppins-Black.ttf") format("truetype");font-display:swap;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -32,7 +32,10 @@
   @keyframes rise2 { to { opacity:1; transform:none; } }
 
   .logos { display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom:4px solid var(--sun); min-height:88px; background:#fff; }
-  .logos img { height:54px; width:auto; display:block; }
+  .logos { gap:12px; }
+  .logos img { height:auto; max-height:54px; width:auto; max-width:100%; min-width:0; display:block; }
+  .logos img:first-child { flex:0 1 287px; } .logos img:last-child { flex:0 1 117px; }
+  @media (max-width:480px){ .logos { padding:14px 14px; min-height:0; gap:8px; } }
   .wordmark { font-family: Georgia, serif; font-weight:bold; font-size:16px; color:var(--plum); }
 
   .hero { text-align:center; padding:34px 22px 30px; color:#3E4E7A; position:relative; overflow:hidden;
@@ -41,7 +44,7 @@
           background: radial-gradient(closest-side, rgba(255,255,255,.0), transparent); transform:translateY(-10%); pointer-events:none; }
   .cake { font-size:64px; line-height:1.1; display:inline-block; transform-origin:50% 90%; animation: bob 3s ease-in-out 1.2s infinite; }
   @keyframes bob { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-7px) rotate(3deg); } }
-  .kicker { font-family:'Sacramento','Brush Script MT',cursive; font-size:clamp(54px,13vw,84px); line-height:1; margin-top:6px; font-weight:normal; color:#3E4E7A; letter-spacing:0; text-transform:none; }
+  .kicker { font-family:'Sacramento','Brush Script MT',cursive; font-size:clamp(38px,11.5vw,84px); white-space:nowrap; line-height:1; margin-top:6px; font-weight:normal; color:#3E4E7A; letter-spacing:0; text-transform:none; }
   .fl { position:absolute; width:46%; max-width:290px; pointer-events:none; z-index:0; }
   .fl-tr { top:-6px; right:-6px; } .fl-bl { bottom:-6px; left:-6px; transform:rotate(180deg); }
   .hero > *:not(.fl) { position:relative; z-index:1; }
@@ -63,12 +66,33 @@
   .foot { background:#FCFDFD; border-top:1px solid #DDE6F2; text-align:center; font-size:11px; color:#6B7A96; padding:14px 18px; }
   .invalid { padding:48px 30px; text-align:center; }
   .invalid h2 { font-family: Georgia, serif; color:var(--plum); }
+
+  /* ================= templates (selected with ?t= or by the Sheet) ================= */
+  body.th-festive { background: linear-gradient(160deg,#FFF8EC 0%,#FFEFF3 50%,#E8F6F4 100%) !important; }
+  .th-festive .fl, .th-maroon .fl { display:none; }
+  .th-festive .hero { background:#fff; padding:28px 16px 26px; }
+  .th-festive .kicker { font-family:'Poppins','Arial Rounded MT Bold','Arial Black',Arial,sans-serif; font-weight:900; text-transform:uppercase; letter-spacing:0; line-height:1.02; font-size:clamp(34px,11vw,62px); white-space:normal; color:#E5233D; margin-top:10px; }
+  .th-festive .kicker .w { display:block; white-space:nowrap; }
+  .th-festive .kicker .ltr { display:inline-block; transform:rotate(var(--r,0deg)); text-shadow:0 3px 0 rgba(0,0,0,.16); }
+  .th-festive .name { font-family:'Poppins','Arial Rounded MT Bold','Arial Black',Arial,sans-serif; font-weight:900; background:linear-gradient(180deg,#E01E4B,#8A0C28); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#B0123F; margin-top:14px; filter:drop-shadow(0 2px 4px rgba(138,12,40,.2)); }
+  .th-festive .logos { border-bottom-color:#F4A81D; }
+  .th-festive .body h3, .th-festive .sign .l1, .th-festive .invalid h2 { color:#9B1B3D; }
+  .th-festive button { background:linear-gradient(180deg,#D01A55,#8F0F33); color:#fff; border:2px solid #F4B73A; box-shadow:0 8px 18px rgba(160,15,50,.32); }
+  .th-festive button:hover { box-shadow:0 12px 22px rgba(160,15,50,.34); }
+  body.th-maroon { background: linear-gradient(160deg,#FFFBF2 0%,#F8ECD6 55%,#EFD9B0 100%) !important; }
+  .th-maroon .hero { background:linear-gradient(135deg,#8A1236 0%,#560A20 100%); color:#F6DE9C; }
+  .th-maroon .kicker { color:#F3D67F; text-shadow:0 2px 12px rgba(0,0,0,.28); }
+  .th-maroon .name { background:linear-gradient(180deg,#FFF0BE 0%,#E3B84F 60%,#C9993A 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#E3B84F; filter:drop-shadow(0 2px 6px rgba(0,0,0,.35)); }
+  .th-maroon .logos { border-bottom-color:#D9AE4A; }
+  .th-maroon .body h3, .th-maroon .sign .l1, .th-maroon .invalid h2 { color:#7A0F2E; }
+  .th-maroon button { background:linear-gradient(180deg,#EBCB73,#C9993A); color:#4F0A1E; box-shadow:0 8px 18px rgba(150,100,20,.35); }
   @media (prefers-reduced-motion: reduce) {
     .card, .reveal { animation:none; opacity:1; transform:none; } .cake { animation:none; }
   }
 </style>
 </head>
 <body>
+<script>(function(){var t=(new URLSearchParams(location.search).get('t')||'festive').toLowerCase();if(['festive','floral','maroon'].indexOf(t)<0)t='festive';document.body.className+=' th-'+t;document.body.setAttribute('data-theme',t);})();</script>
 <canvas id="fx"></canvas>
 
 <div class="card">
@@ -146,7 +170,9 @@
   function resize() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   addEventListener('resize', resize); resize();
 
-  var PAL = ['#3E4E7A', '#3E4E7A', '#8EA4C8', '#BCD0EA', '#D4B96A', '#D4B96A', '#E8AAB6', '#7A92C0'];
+  var THEME = document.body.getAttribute('data-theme') || 'festive';
+  var PALS = { festive:['#E5233D','#F4A81D','#0E9F95','#F0457A','#1E9BD7','#7CB342','#F08A1D','#9B1B3D'], floral:['#3E4E7A','#3E4E7A','#8EA4C8','#BCD0EA','#D4B96A','#D4B96A','#E8AAB6','#7A92C0'], maroon:['#D9A93B','#E8C66B','#F6DE9C','#B0173F','#7A0F2E','#C9993A','#8A1236'] };
+  var PAL = PALS[THEME] || PALS.festive;
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function pick(a) { return a[(Math.random() * a.length) | 0]; }
   function shade(hex, f) {
@@ -310,6 +336,76 @@
   var btn = document.getElementById('again');
   if (btn) btn.addEventListener('click', celebrate);
   addEventListener('load', function () { setTimeout(celebrate, 450); });
+})();
+</script>
+<script>
+(function () {   // festive template: hang the title as coloured bunting letters
+  if (document.body.getAttribute('data-theme') !== 'festive') return;
+  var k = document.querySelector('.kicker'); if (!k) return;
+  var cols = ['#0E8C86','#F4A81D','#E5233D','#0E9F95','#F0457A','#F08A1D','#7CB342','#1E9BD7','#9B1B3D'], ci = 0;
+  k.setAttribute('aria-label', 'Happy Birthday'); k.textContent = '';
+  ['Happy', 'Birthday'].forEach(function (w) {
+    var row = document.createElement('span'); row.className = 'w'; row.setAttribute('aria-hidden', 'true');
+    w.toUpperCase().split('').forEach(function (ch, i) {
+      var s = document.createElement('span'); s.className = 'ltr'; s.textContent = ch; s.style.color = cols[ci++ % cols.length];
+      s.style.setProperty('--r', ((i % 2 ? 1 : -1) * (1 + (i % 3) * .6)) + 'deg'); row.appendChild(s);
+    });
+    k.appendChild(row);
+  });
+})();
+</script>
+<style>
+#musicBtn{position:fixed;right:14px;bottom:14px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid rgba(165,18,63,.35);background:rgba(255,255,255,.94);color:#7A0F2E;font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.18);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#musicBtn:focus-visible{outline:3px solid #F4A81D;outline-offset:2px}
+#musicBtn .eq{display:inline-flex;gap:2px;align-items:flex-end;height:14px}
+#musicBtn .eq i{width:3px;background:currentColor;border-radius:2px;height:4px}
+#musicBtn.on .eq i{animation:eqb .8s ease-in-out infinite}
+#musicBtn.on .eq i:nth-child(2){animation-delay:.2s}#musicBtn.on .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eqb{0%,100%{height:3px}50%{height:14px}}
+@media (prefers-reduced-motion:reduce){#musicBtn.on .eq i{animation:none;height:10px}}
+</style>
+<button id="musicBtn" type="button" aria-pressed="false" aria-label="Play birthday music"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="musicTxt">Play music</span></button>
+<script>
+(function(){
+  var btn=document.getElementById('musicBtn'),txt=document.getElementById('musicTxt');
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC){btn.style.display='none';return;}
+  var ctx=null,master=null,playing=false,timer=null,userOff=false;
+  // Happy Birthday (traditional, public domain) as [midi, beats]
+  var M=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],
+         [67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,2]];
+  var BEAT=.5, HARM={72:[64,67],71:[62,67],69:[65,72],74:[67,71],76:[67,72],79:[67,71],77:[69,72]};
+  function f(m){return 440*Math.pow(2,(m-69)/12);}
+  function tone(m,t,d,v){ // music-box style: sine + soft overtones, fast attack, exponential decay
+    [[1,1],[2,.35],[3,.12]].forEach(function(p){
+      var o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.value=f(m)*p[0];
+      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v*p[1],t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.5,d*1.6));
+      o.connect(g); g.connect(master); o.start(t); o.stop(t+Math.max(.6,d*1.7)+.05);
+    });
+  }
+  function playOnce(){
+    var t=ctx.currentTime+.08,beat=0;
+    M.forEach(function(n,i){
+      var at=t+beat*BEAT,d=n[1]*BEAT; tone(n[0],at,d,.22);
+      if(n[1]>=1&&HARM[n[0]]){HARM[n[0]].forEach(function(h){tone(h-12,at,d,.07);});}
+      beat+=n[1];
+    });
+    return beat*BEAT+1.6; // seconds until the loop may restart
+  }
+  function loop(){ if(!playing)return; var len=playOnce(); timer=setTimeout(loop,len*1000); }
+  function ui(){btn.classList.toggle('on',playing);btn.setAttribute('aria-pressed',playing?'true':'false');txt.textContent=playing?'Music on':'Play music';btn.setAttribute('aria-label',playing?'Pause birthday music':'Play birthday music');}
+  function start(){
+    if(playing)return;
+    if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination);}
+    var go=function(){ if(playing||ctx.state!=='running'){return;} playing=true;ui();loop(); };
+    if(ctx.state==='running')go(); else ctx.resume().then(go,function(){});
+  }
+  function stop(){playing=false;clearTimeout(timer);if(master){master.gain.cancelScheduledValues(0);}if(ctx&&ctx.state==='running'){ctx.suspend();}ui();}
+  btn.addEventListener('click',function(e){e.stopPropagation();if(playing){userOff=true;stop();}else{userOff=false;if(ctx&&ctx.state==='suspended'){ctx.resume().then(function(){playing=true;ui();loop();});}else start();}});
+  // Browsers only allow sound after a tap, so start on the first touch/click/key anywhere on the card.
+  function first(){ if(!userOff&&!playing)start(); ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.removeEventListener(ev,first,true);}); }
+  ['pointerdown','touchend','keydown','click'].forEach(function(ev){document.addEventListener(ev,first,true);});
+  try{start();}catch(e){}  // works where autoplay is allowed
+  document.addEventListener('visibilitychange',function(){if(document.hidden&&playing){stop();}});
 })();
 </script>
 </body>
